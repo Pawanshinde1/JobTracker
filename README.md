@@ -190,7 +190,11 @@ No browser automation was run, and no live MongoDB registration/login or dashboa
 
 ## Screenshots
 
-Screenshots can be added here after capturing the application in a browser. No screenshots are currently included.
+
+<img width="1920" height="916" alt="image" src="https://github.com/user-attachments/assets/ba3dcd55-2e7b-4d4a-aaca-2e57ee588daf" />
+<img width="1920" height="920" alt="image" src="https://github.com/user-attachments/assets/27364bce-c668-449d-966b-9a2cb3ae44cb" />
+<img width="1657" height="917" alt="image" src="https://github.com/user-attachments/assets/23724d88-8380-441e-bcfb-64eb75ebf7c4" />
+
 
 ## Code0 development activity log
 
@@ -201,6 +205,29 @@ Screenshots can be added here after capturing the application in a browser. No s
 - The CodeZero terminal production build transformed 2,325 modules, then failed with `EPERM` while clearing `client/dist/assets`. The user reported a successful build from their terminal; that result is recorded as user-reported, not as a successful CodeZero terminal run.
 - Browser-level checks and live MongoDB-backed flows were not independently run. The API tests use injected models, so these remain follow-up manual verification.
 
+## Code0 Development Activities — Job Tracker
+
+1. Backend setup and API foundation
+   How Code0 helped: Built the Express and MongoDB server foundation, including database connection handling, a health check, CORS, and error responses.
+   What I independently verified: Reviewed the server structure and setup instructions in the project files.
+   Outcome: The project has a documented API foundation for authentication and job management.
+2. User registration and login
+   How Code0 helped: Added account registration and login with input validation, normalized email addresses, bcrypt password hashing, and JWT responses.
+   What I independently verified: Reviewed the authentication tests, which cover valid and invalid credentials, duplicate registration, token contents, and password fields being excluded from responses.
+   Outcome: Users can authenticate, and API responses do not expose password data.
+3. Job application management
+   How Code0 helped: Implemented create, list, view, update, and delete endpoints, with search, status filtering, and ownership checks.
+   What I independently verified: Reviewed the job API tests covering CRUD operations, invalid inputs and IDs, filtering, authentication, and access to another user’s records.
+   Outcome: Signed-in users can manage their own job applications through the API.
+4. React job-tracking interface
+   How Code0 helped: Replaced the starter screen with login and registration pages, a dashboard, a searchable application list, job details, and forms for adding and editing applications.
+   What I independently verified: Reviewed the frontend routes, API client, shared components, and README feature description. I also ran the client build successfully in my terminal. Code0’s build attempt hit an EPERM error.
+   Outcome: The frontend is integrated with the API. Browser-level behavior has not been independently exercised.
+5. Integration and quality checks
+   How Code0 helped: Connected frontend actions to API calls and added success, loading, empty, and error feedback.
+   What I independently verified: Confirmed the backend suite passed all 8 tests and client lint exited successfully with 5 warnings. Live MongoDB and browser checks were not run.
+   Outcome: API behavior has automated test coverage; live end-to-end verification remains outstanding.
+   
 ## Final outcome
 
 Phases 1–5 provide the server, authentication, job APIs, React interface, and frontend/backend integration. Phase 6 backend tests passed (8/8) and lint exited successfully with five warnings. The user reports a successful frontend build, while the build run in the CodeZero terminal hit an `EPERM` clearing `client/dist/assets`. Live browser and MongoDB-backed verification remains outstanding.
