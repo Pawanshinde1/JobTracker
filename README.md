@@ -76,7 +76,7 @@ The frontend is served by Vite at `http://localhost:5173` by default, and the AP
 | File | Variable | Purpose | Example/default |
 | --- | --- | --- | --- |
 | `server/.env` | `PORT` | API listen port | `5000` |
-| `server/.env` | `MONGO_URI` | MongoDB connection string | `mongodb://127.0.0.1:27018/job-tracker` |
+| `server/.env` | `MONGO_URI` | MongoDB connection string | `mongodb://ip/job-tracker` |
 | `server/.env` | `JWT_SECRET` | Secret used to sign and verify tokens | Set a private random value; do not use the example in production. |
 | `server/.env` | `CLIENT_ORIGIN` | Allowed frontend origin(s) for CORS; comma-separated values are supported | `http://localhost:5173` |
 | `client/.env` | `VITE_API_URL` | API base URL used by Axios | `http://localhost:5000/api` |
